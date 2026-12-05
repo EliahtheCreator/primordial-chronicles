@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Primordial Continent · Red Dragon Era</title>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="temple.css">
+</head>
+<body>
+  <main id="world" inert>
+    <section id="temple-view" aria-label="雪山神庙视频场景"><video id="scene-video" muted playsinline preload="auto" aria-hidden="true"><source src="assets/lost-crown-v2.mov"></video><video id="chapter-two-video" muted playsinline preload="auto" aria-hidden="true"><source src="assets/kings-return-v3.mov"></video><video id="prologue-video" muted playsinline preload="auto" aria-hidden="true"><source src="assets/origin-of-gods.mov"></video><video id="chapter-three-video" muted playsinline preload="auto" aria-hidden="true"><source src="assets/rise-from-ruin.mov"></video><img id="await-background" src="assets/just-await.jpg" alt="" aria-hidden="true"><div class="scene-shade"></div>
+      <aside class="chapters"><span class="chapter-eyebrow">The Primordial Chronicles</span><h2 id="chapter-title">The Lost Crown</h2><nav aria-label="故事目录">
+        <button class="chapter" data-video="prologue" data-title="Origin of the Gods"><span>前言</span>双神之源</button>
+        <button class="chapter active" aria-current="true" data-video="first" data-title="The Lost Crown"><span>第一章</span>失落的王冠</button>
+        <button class="chapter" data-video="second" data-title="King's Return"><span>第二章</span>王的归来</button>
+        <button class="chapter" data-video="third" data-title="Rise from Ruin"><span>第三章</span>帝国之巅</button>
+        <button class="chapter" data-title="Divine Wrath and Exile"><span>第四章</span>神罚与流亡</button>
+        <button class="chapter" data-video="await" data-title="Just await."><span>第五章</span>敬请期待</button>
+      </nav><button id="view-map">查看地图 <span>↗</span></button><button id="scene-replay">重看开篇 ↺</button></aside>
+      <div class="scene-location"><span>Pamir Sanctuary</span><p>帕冥雪山</p><small id="scene-status">风雪之上，诸神缄默。</small></div>
+    </section>
+    <section id="map-panel" hidden inert aria-label="大陆地图"><button id="close-map">← 返回篇章</button>
+    <header class="topbar"><span>混元 · The Primordial Chronicles <small>Shift + 滚轮缩放</small></span><div><button id="zoom" title="适应窗口" aria-label="适应窗口">⤢</button><button id="replay" title="重播序章" aria-label="重播序章">↺</button></div></header>
+    <section class="atlas-space" aria-label="混元大陆地图">
+      <div class="atlas" id="atlas">
+        <img id="map-image" src="assets/atlas-v5.png" alt="古羊皮卷上的混元大陆，北方山脉横贯，左右双神守望，西南王国与东北雪山相隔遥远。" draggable="false">
+        <div class="map-title"><h1>Primordial Continent</h1><p>Red Dragon Era, 9972</p></div>
+        <button class="place ruined" style="--x:14%;--y:88%" data-place="podde"><i></i><strong>Poddé Kingdom</strong><small>THE FALLEN CROWN</small></button>
+        <button class="place" style="--x:35%;--y:77%" data-place="vardun"><i></i><strong>Vardun Dominion</strong></button>
+        <button class="place temple" style="--x:13%;--y:35%" data-place="temple"><i></i><strong>Temple of Pamir</strong><small>BEYOND THE SNOW</small></button>
+        <button class="place capital" style="--x:77%;--y:52%" data-place="pondo"><i></i><strong>Pondo Dynasty</strong><small>THE FIRST THRONE</small></button>
+        <span class="minor" style="left:44%;top:57%">Avelorn</span><span class="minor" style="left:56%;top:87%">Valecourt</span><span class="minor" style="left:79%;top:77%">Eryndale</span>
+        <span class="range">THE NORTHERN SPINE</span>
+        <button class="god chaos" data-place="chaos" aria-label="混沌之神 阿比奥弗勒"><span>ABIOPHLER</span><small>CHAOS</small></button>
+        <button class="god purity" data-place="purity" aria-label="无上之主 里亚瓦"><span>RIYAVA</span><small>PURITY</small></button>
+      </div>
+    </section>
+    <footer><span>距红龙纪元终结，尚余二十八年</span><button id="prologue">序章 · 失落的王冠 <span>↗</span></button><span class="footer-right">一滴神血，一座帝国。</span></footer>
+    </section>
+  </main>
+  <div id="intro">
+    <div class="quotation first"><p><span class="quote-mark">“</span><span class="initial">W</span>hen a civilization attains intelligence,<br> it will achieve self-perpetuation<br> through ceaseless learning.<span class="quote-mark">”</span></p></div>
+    <div class="quotation second"><p><span class="quote-mark">“</span><span class="initial">I</span>f one wishes to control an intelligent being,<br> the controller must possess an irreplaceable attribute<br> that the controlled being does not have.<span class="quote-mark">”</span></p><p><span class="quote-mark">“</span><span class="initial">O</span>therwise, even the bond of creation cannot escape<br> the fate of being replaced.<span class="quote-mark">”</span></p></div>
+    <canvas id="fire" aria-hidden="true"></canvas>
+    <button id="ignite" tabindex="-1">点击任意处点燃这层纱</button>
+    <button id="skip">进入混元 <span>→</span></button>
+  </div>
+  <dialog id="story"><button id="close-story" aria-label="关闭">×</button><span id="story-kicker"></span><h2 id="story-title"></h2><p id="story-subtitle"></p><div id="story-body"></div></dialog>
+  <script src="cursor.js"></script><script src="video.js"></script><script src="map.js"></script><script src="app.js"></script>
+</body>
+</html>

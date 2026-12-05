@@ -1,0 +1,85 @@
+(() => {
+ const sources = {first:document.querySelector('#scene-video'),second:document.querySelector('#chapter-two-video'),prologue:document.querySelector('#prologue-video'),third:document.querySelector('#chapter-three-video'),await:document.querySelector('#await-background')};
+ const layers = Object.values(sources);
+ const isVideo = element => element.tagName === 'VIDEO';
+ const videos = layers.filter(isVideo), intro = document.querySelector('#intro');
+ const location = document.querySelector('.scene-location'), status = document.querySelector('#scene-status');
+ function updateLocation(video) {
+  const first=video===sources.first, second=video===sources.second;
+  location.hidden=!first&&!second;
+  location.querySelector('span').textContent=second?'Sacred Pool of Venus':'Pamir Sanctuary';
+  location.querySelector('p').textContent=second?'维纳斯之池':'帕冥雪山';
+  status.textContent=second?'神血初醒，命运易途。':'风雪之上，诸神缄默。';
+ }
+ const ended = new Set();
+ const slowTail = 1.5;
+ function restart(video) {
+  if(!isVideo(video))return;
+  video.playbackRate = 1;
+  video.currentTime = 0;
+  ended.delete(video);
+ }
+ // A square-root velocity curve reaches the end in finite time, unlike
+ // proportional slowing which would approach the final frame indefinitely.
+ function easeEnding() {
+  for (const video of videos) {
+   if (video.paused || video.ended || !Number.isFinite(video.duration)) continue;
+   const remaining = Math.max(0, video.duration - video.currentTime);
+   const tail = Math.min(slowTail, video.duration);
+   const rate = remaining >= tail ? 1 : Math.max(.0625, Math.sqrt(remaining / tail));
+   if (Math.abs(video.playbackRate - rate) > .005) video.playbackRate = rate;
+  }
+  requestAnimationFrame(easeEnding);
+ }
+ let active=sources.first, outgoing=null, pending=null, switching=false, revealed=false;
+ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ videos.forEach(v=>{v.muted=true;v.loop=false;v.classList.add('background-video');v.addEventListener('ended',()=>{ended.add(v);v.pause();});});
+ layers.forEach(layer=>layer.classList.add('background-video'));
+ active.style.opacity='1';
+ function syncPlayback(){
+  const visible=intro.classList.contains('burning')||intro.classList.contains('finished');
+  if(visible&&!revealed)restart(active);revealed=visible;
+  const blocked=document.hidden||document.body.classList.contains('map-open')||!visible;
+  videos.forEach(v=>{if(blocked||ended.has(v)||(v!==active&&v!==outgoing))v.pause();else v.play().catch(()=>{});});
+ }
+ function ready(v){
+  if(!isVideo(v))return v.decode();
+  if(v.readyState>=2)return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+   const cleanup=()=>{clearTimeout(timer);v.removeEventListener('loadeddata',done);v.removeEventListener('error',fail);};
+   const done=()=>{cleanup();resolve();},fail=()=>{cleanup();reject(new Error('Video unavailable'));};
+   const timer=setTimeout(fail,15000);v.addEventListener('loadeddata',done);v.addEventListener('error',fail);
+  });
+ }
+ async function drain(){
+  if(switching)return;switching=true;
+  while(pending){
+   const key=pending;pending=null;const next=sources[key];
+   try{
+    await ready(next);
+    // Coalesce rapid clicks before starting the next transition.
+    if(pending)continue;
+    if(next===active){restart(next);syncPlayback();continue;}
+    outgoing=active;
+    layers.forEach(v=>{v.style.zIndex=v===next?'1':'0';if(v!==next&&v!==outgoing)v.style.opacity='0';});
+    next.style.transition='none';next.style.opacity='0';
+    restart(next);
+    // Wait for the seeked first frame rather than showing a stale final frame.
+    if(isVideo(next)&&next.seeking)await new Promise(resolve=>{next.addEventListener('seeked',resolve,{once:true});});
+    active=next;syncPlayback();
+    next.getBoundingClientRect();next.style.transition='opacity .8s ease-in-out';next.style.opacity='1';
+    updateLocation(next);
+    await sleep(850);
+    outgoing.style.transition='none';outgoing.style.opacity='0';if(isVideo(outgoing))outgoing.pause();outgoing=null;syncPlayback();
+   }catch(error){status.textContent='视频暂未能播放，保留当前背景。';outgoing=null;syncPlayback();}
+  }
+  switching=false;
+ }
+ document.querySelectorAll('[data-video]').forEach(b=>b.addEventListener('click',()=>{pending=b.dataset.video;drain();}));
+ document.addEventListener('visibilitychange',syncPlayback);
+ const observer=new MutationObserver(syncPlayback);observer.observe(document.body,{attributes:true,attributeFilter:['class']});observer.observe(intro,{attributes:true,attributeFilter:['class']});
+ document.querySelector('#intro').addEventListener('click',syncPlayback);
+ sources.first.addEventListener('error',()=>{status.textContent='视频暂未能播放，当前显示静态预览。';});
+ syncPlayback();
+ requestAnimationFrame(easeEnding);
+})();
