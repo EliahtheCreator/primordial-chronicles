@@ -62,3 +62,4 @@ body{overflow:hidden}#world{height:100svh}#temple-view{position:fixed;inset:0;ba
 #gold-cursor .cursor-ring:after{border-width:1.25px;border-color:#d9b46d99}
 #gold-cursor .cursor-core{width:4px;height:4px;left:12px;top:12px;background:#f2d69a;box-shadow:0 0 6px #ebbb66aa}
 @media(max-width:650px){#chronicle{width:calc(100% - 16px);padding:28px 10px}#chronicle h2{font-size:18px}.chronicle-pair{margin-bottom:18px}#chronicle .chronicle-pair>*{padding:3px 10px}#chronicle .chronicle-pair>[lang=en]{font-size:10px;line-height:1.9}#chronicle .chronicle-pair>[lang=zh-CN]{font-size:12px;line-height:1.9}}
+@media(max-width:650px){.scene-location small{display:block;font-size:9px}.scene-location>span{font-size:9px}}

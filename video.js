@@ -5,11 +5,18 @@
  const videos = layers.filter(isVideo), intro = document.querySelector('#intro');
  const location = document.querySelector('.scene-location'), status = document.querySelector('#scene-status');
  function updateLocation(video) {
-  const first=video===sources.first, second=video===sources.second;
-  location.hidden=!first&&!second;
-  location.querySelector('span').textContent=second?'Sacred Pool of Venus':'Pamir Sanctuary';
-  location.querySelector('p').textContent=second?'维纳斯之池':'帕冥雪山';
-  status.textContent=second?'神血初醒，命运易途。':'风雪之上，诸神缄默。';
+  const captions = new Map([
+   [sources.first, ['Pamir Sanctuary', '帕冥雪山', '风雪之上，诸神缄默。']],
+   [sources.second, ['Sacred Pool of Venus', '维纳斯之池', '神血初醒，命运易途。']],
+   [sources.third, ['The Odyssey', '卧薪尝胆', '仇火未熄，王旗再起。']],
+   [sources.fourth, ['Defiance against the divine', '破釜沉舟', '神罚临世，王心不屈。']]
+  ]);
+  const caption=captions.get(video);
+  location.hidden=!caption;
+  if(!caption)return;
+  location.querySelector('span').textContent=caption[0];
+  location.querySelector('p').textContent=caption[1];
+  status.textContent=caption[2];
  }
  const ended = new Set();
  const slowTail = 1.5;
