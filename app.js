@@ -17,7 +17,7 @@ const burnDuration = 10;
 
 
 const stories = {
-  podde: ['THE FALLEN CROWN', 'Poddé Kingdom', '波德王国 · 伊尔城', '庞都王朝宗室的旁支，在漫长岁月中衰落。三代王室守着伊尔城，直至红龙纪元9972年，强邻一夜攻破城池。', '德沙抱着七岁的女儿逃离火海。父母、妻子留在了身后的城中，而散落故土的旧民仍在等待他们的王归来。'],
+  podde: ['THE FALLEN CROWN', 'Poddé Kingdom', '波德王国 · 伊尔城', '庞都王朝宗室的旁支，在漫长岁月中衰落。三代王室守着伊尔城，直至红龙纪元9972年，强邻一夜攻破城池。', '德沙抱着七岁的女儿逃离火海。父母、妻子在城破时的乱兵中丧命，而散落故土的旧民仍在等待他们的王归来。'],
   vardun: ['THE BORDER OF WAR', 'Vardun Dominion', '瓦尔敦领国', '波德西南疆域的强大邻国。铁骑越过边境，伊尔城在一夜之间陷落。', '瓦尔敦为地图暂定名称，强邻的具体历史尚待书写。'],
   temple: ['THE PRICE OF BLOOD', 'Temple of Pamir', '帕冥雪山 · 雪神庙', '德沙跋涉至混元边缘，本想献出自己的性命，让女儿继承力量。神庙却要求献上他最爱的人。', '女儿误解了父亲的目光，于夜间独自登上祭坛。金色的维纳斯之池随之涌现，一滴黑色神血落入其中。德沙活了下来。'],
   pondo: ['THE FIRST THRONE', 'Pondo Dynasty', '庞都王朝', '人类的第一个王朝，也是混元大陆最强大的王朝。诸附庸国环绕其疆域，北方雪山俯瞰王都。', '女皇比洛琪曾在此登上权力之巅。她从统治中得出自己的判断：长久安稳会使文明腐化。她因此选择与混沌之神结盟。'],
@@ -38,7 +38,7 @@ function openStory(key) {
   dialog.showModal();
 }
 document.querySelectorAll('[data-place]').forEach(button => button.addEventListener('click', () => openStory(button.dataset.place)));
-document.querySelector('#prologue').addEventListener('click', () => openStory('prologue'));
+
 document.querySelector('#close-story').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', e => { if (e.target === dialog && (e.clientX < dialog.getBoundingClientRect().left || e.clientX > dialog.getBoundingClientRect().right || e.clientY < dialog.getBoundingClientRect().top || e.clientY > dialog.getBoundingClientRect().bottom)) dialog.close(); });
 
@@ -147,11 +147,17 @@ document.querySelector('#map-image').decode().catch(() => {}).finally(() => {
 
 const mapPanel = document.querySelector('#map-panel');
 const templeView = document.querySelector('#temple-view');
-function showMap(open) {
-  mapPanel.hidden = !open; mapPanel.inert = !open;
-  if (open) window.resetAtlasView();
-  templeView.inert = open; document.body.classList.toggle('map-open',open);
-  (open ? document.querySelector('#close-map') : document.querySelector('#view-map')).focus();
+let mapTransitioning=false;
+async function showMap(open) {
+ if(mapTransitioning)return;mapTransitioning=true;
+ const veil=document.querySelector('#map-transition');
+ veil.classList.add('opaque');await new Promise(r=>setTimeout(r,400));
+ mapPanel.hidden=!open;mapPanel.inert=!open;templeView.inert=open;
+ document.body.classList.toggle('map-open',open);
+ if(open){window.resetAtlasView();document.querySelector('#atlas').animate([{opacity:0,transform:'scale(.72)'},{opacity:1,transform:'scale(1)'}],{duration:1300,easing:'cubic-bezier(.2,.65,.2,1)'});}
+ veil.classList.remove('opaque');
+ (open?document.querySelector('#close-map'):document.querySelector('#view-map')).focus();
+ await new Promise(r=>setTimeout(r,400));mapTransitioning=false;
 }
 document.querySelector('#view-map').addEventListener('click',()=>showMap(true));
 document.querySelector('#close-map').addEventListener('click',()=>showMap(false));

@@ -19,7 +19,7 @@
       <div class="scene-location"><span>Pamir Sanctuary</span><p>帕冥雪山</p><small id="scene-status">风雪之上，诸神缄默。</small></div>
     </section>
     <section id="map-panel" hidden inert aria-label="大陆地图"><button id="close-map">← 返回篇章</button>
-    <header class="topbar"><span>混元 · The Primordial Chronicles <small>Shift + 滚轮缩放</small></span><div><button id="zoom" title="适应窗口" aria-label="适应窗口">⤢</button><button id="replay" title="重播序章" aria-label="重播序章">↺</button></div></header>
+    <header class="topbar"><span>混元 · The Primordial Chronicles <small>Shift + 滚轮缩放</small></span><div><button id="replay" title="重播序章" aria-label="重播序章">↺</button></div></header>
     <section class="atlas-space" aria-label="混元大陆地图">
       <div class="atlas" id="atlas">
         <img id="map-image" src="assets/atlas-v5.png" alt="古羊皮卷上的混元大陆，北方山脉横贯，左右双神守望，西南王国与东北雪山相隔遥远。" draggable="false">
@@ -34,7 +34,7 @@
         <button class="god purity" data-place="purity" aria-label="无上之主 里亚瓦"><span>RIYAVA</span><small>PURITY</small></button>
       </div>
     </section>
-    <footer><span>距红龙纪元终结，尚余二十八年</span><button id="prologue">序章 · 失落的王冠 <span>↗</span></button><span class="footer-right">一滴神血，一座帝国。</span></footer>
+    <footer><span>距红龙纪元终结，尚余二十八年</span><button id="prologue">前言总序 <span>↗</span></button><span class="footer-right">一滴神血，一座帝国。</span></footer>
     </section>
   </main>
   <div id="intro">
@@ -44,7 +44,7 @@
     <button id="ignite" tabindex="-1">点击任意处点燃这层纱</button>
     <button id="skip">进入混元 <span>→</span></button>
   </div>
-  <dialog id="story"><button id="close-story" aria-label="关闭">×</button><span id="story-kicker"></span><h2 id="story-title"></h2><p id="story-subtitle"></p><div id="story-body"></div></dialog>
-  <script src="cursor.js"></script><script src="video.js"></script><script src="map.js"></script><script src="app.js"></script>
+  <div id="map-transition" aria-hidden="true"></div><dialog id="chronicle"><button id="close-chronicle" aria-label="关闭前言总序">×</button><article id="chronicle-text"></article></dialog><dialog id="story"><button id="close-story" aria-label="关闭">×</button><span id="story-kicker"></span><h2 id="story-title"></h2><p id="story-subtitle"></p><div id="story-body"></div></dialog>
+  <script src="cursor.js"></script><script src="video.js"></script><script src="chronicle-data.js"></script><script src="chronicle.js"></script><script src="map.js"></script><script src="app.js"></script>
 </body>
 </html>
