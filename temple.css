@@ -50,3 +50,4 @@ body{overflow:hidden}#world{height:100svh}#temple-view{position:fixed;inset:0;ba
 @media(max-width:650px){.map-title h1{font-size:11px}.map-title p{font-size:7px}#chronicle{padding:35px 25px}#chronicle h2{font-size:22px}#chronicle section[lang=en] p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){#chronicle.unfold{animation:none}#map-transition{transition:none}}
 #chronicle h2{color:#352718;text-shadow:none}#chronicle section[lang=en] h3::first-letter{font-size:1.4em}
+#chronicle{background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
