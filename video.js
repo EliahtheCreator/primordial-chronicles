@@ -1,5 +1,5 @@
 (() => {
- const sources = {first:document.querySelector('#scene-video'),second:document.querySelector('#chapter-two-video'),prologue:document.querySelector('#prologue-video'),third:document.querySelector('#chapter-three-video'),await:document.querySelector('#await-background')};
+ const sources = {first:document.querySelector('#scene-video'),second:document.querySelector('#chapter-two-video'),prologue:document.querySelector('#prologue-video'),third:document.querySelector('#chapter-three-video'),await:document.querySelector('#await-background'),fourth:document.querySelector('#chapter-four-background')};
  const layers = Object.values(sources);
  const isVideo = element => element.tagName === 'VIDEO';
  const videos = layers.filter(isVideo), intro = document.querySelector('#intro');

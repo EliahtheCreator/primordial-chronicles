@@ -51,3 +51,14 @@ body{overflow:hidden}#world{height:100svh}#temple-view{position:fixed;inset:0;ba
 @media(prefers-reduced-motion:reduce){#chronicle.unfold{animation:none}#map-transition{transition:none}}
 #chronicle h2{color:#352718;text-shadow:none}#chronicle section[lang=en] h3::first-letter{font-size:1.4em}
 #chronicle{background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+#chronicle{max-width:1200px;padding:45px 5%;color:#30281e}
+#chronicle h2,#chronicle h3,#chronicle p{color:#30281e;text-shadow:none}
+.chronicle-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-bottom:22px}
+#chronicle .chronicle-pair>*{margin:0;padding:5px 28px;overflow-wrap:anywhere}
+#chronicle .chronicle-pair>[lang=en]{font-family:IntroCinzel,serif;border-right:1px solid #705d3e66;font-size:14px;line-height:2}
+#chronicle .chronicle-pair>[lang=zh-CN]{font-size:15px;line-height:2.1}
+#chronicle .chronicle-pair>[lang=en]::first-letter{font-size:1.65em}
+#gold-cursor .cursor-ring{border-width:1.6px;border-color:#d9b46dc9;box-shadow:0 0 7px #cfaa5b66}
+#gold-cursor .cursor-ring:after{border-width:1.25px;border-color:#d9b46d99}
+#gold-cursor .cursor-core{width:4px;height:4px;left:12px;top:12px;background:#f2d69a;box-shadow:0 0 6px #ebbb66aa}
+@media(max-width:650px){#chronicle{width:calc(100% - 16px);padding:28px 10px}#chronicle h2{font-size:18px}.chronicle-pair{margin-bottom:18px}#chronicle .chronicle-pair>*{padding:3px 10px}#chronicle .chronicle-pair>[lang=en]{font-size:10px;line-height:1.9}#chronicle .chronicle-pair>[lang=zh-CN]{font-size:12px;line-height:1.9}}

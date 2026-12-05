@@ -1,10 +1,5 @@
 window.chronicleData=[
   {
-    "zh": "混元世界观总纲（前言按时间线重排）：创世、双神、半神与德沙帝国",
-    "en": "The Primordial World: Creation, the Twin Gods, the Demigod, and the Desha Empire",
-    "heading": true
-  },
-  {
     "zh": "前言",
     "en": "Preface",
     "heading": true
@@ -470,18 +465,8 @@ window.chronicleData=[
     "heading": true
   },
   {
-    "zh": "无上之主里亚瓦派出自己双手的化身：",
-    "en": "Riyava sends forth embodiments of his own two hands:",
-    "heading": false
-  },
-  {
-    "zh": "阿波斯克托夫哥（俄国化身）",
-    "en": "Aposketovgo, the Russian embodiment.",
-    "heading": false
-  },
-  {
-    "zh": "伊切克罗莫诺（罗马尼亚化身）",
-    "en": "Ichekromono, the Romanian embodiment.",
+    "zh": "无上之主里亚瓦派出自己右手的化身：伊切克罗莫诺",
+    "en": "Riyava, the Supreme Lord, sends forth the embodiment of his right hand: Ichekromono.",
     "heading": false
   },
   {
