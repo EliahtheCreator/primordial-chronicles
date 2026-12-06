@@ -39,7 +39,7 @@
   }
   requestAnimationFrame(easeEnding);
  }
- let active=sources.first, outgoing=null, pending=null, switching=false, revealed=false, preparing=null;
+ let active=sources.prologue, outgoing=null, pending=null, switching=false, revealed=false, preparing=null;
  const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  videos.forEach(v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('webkit-playsinline','');v.loop=false;v.classList.add('background-video');v.addEventListener('ended',()=>{ended.add(v);v.pause();});});
  layers.forEach(layer=>layer.classList.add('background-video'));

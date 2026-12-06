@@ -22,7 +22,7 @@
   // iOS ignores media-element volume; route it through a gain node on first tap.
   if(iOS&&!context&&(userInitiated||navigator.userActivation?.hasBeenActive)){try{context=new (window.AudioContext||window.webkitAudioContext)();gain=context.createGain();context.createMediaElementSource(audio).connect(gain);gain.connect(context.destination);setVolume();}catch(error){context=null;gain=null;}}
   if(context&&context.state==='suspended')context.resume().catch(()=>{});
-audio.play().catch(()=>{status.textContent='暂时无法播放，请再点一次播放。';});}
+return audio.play().catch(error=>{status.textContent='暂时无法播放，请再点一次播放。';return false;});}
  toggle.addEventListener('click',e=>{e.stopPropagation();if(audio.paused)start(true);else audio.pause();});
  player.querySelector('#music-prev').addEventListener('click',()=>{load(track-1);start(true);});
  player.querySelector('#music-next').addEventListener('click',()=>{load(track+1);start(true);});
@@ -34,11 +34,11 @@ audio.play().catch(()=>{status.textContent='暂时无法播放，请再点一次
  // Modal dialogs make ordinary background nodes inert. Keep this single player
  // inside the active dialog, and reinsert it into the top layer above that dialog.
  const intro=document.querySelector('#intro');
- let openingTimer;
- window.scheduleOpeningMusic=()=>{
-  clearTimeout(openingTimer);
-  openingTimer=setTimeout(()=>{if(audio.paused)start();},8000);
+ window.beginSparkMusic=()=>{
+  load(0);
+  start(true);
  };
+ window.resetOpeningMusic=()=>{audio.pause();load(0);};
  function keepAccessible(){
   if(!intro.classList.contains('finished')){if(player.matches(':popover-open'))player.hidePopover();return;}
   const modal=[...document.querySelectorAll('dialog[open]')].find(d=>d.matches(':modal'));const parent=modal||document.body;if(player.parentElement!==parent){player.hidePopover();parent.append(player);player.showPopover();}else if(!player.matches(':popover-open'))player.showPopover();}

@@ -15,6 +15,8 @@ let animationId;
 const ignite = document.querySelector('#ignite');
 const openingTitle=document.querySelector('#opening-title');
 let letteringTexture;
+const sparkButton=document.querySelector('#spark-start');
+let sparkStarted=false,titleStart=null;
 const burnDuration = 6.5;
 
 
@@ -70,11 +72,22 @@ document.querySelector('#replay').addEventListener('click', () => {
   showMap(false);
   cancelAnimationFrame(animationId);
   complete = false; ready = false; burnStart = null; start = performance.now();
-  window.scheduleOpeningMusic?.();
+  window.resetOpeningMusic?.();
+  sparkStarted=false;titleStart=null;sparkButton.disabled=false;
   intro.className = ''; canvas.classList.remove('active');
   world.classList.remove('visible'); world.inert = true; ignite.tabIndex = -1;
   quotes.forEach(q => q.classList.remove('active'));
   animationId = requestAnimationFrame(frame);
+});
+sparkButton.addEventListener('click',e=>{
+ e.stopPropagation();if(sparkStarted)return;
+ sparkStarted=true;sparkButton.disabled=true;intro.classList.remove('spark-ready');
+ window.beginSparkMusic?.();
+});
+const openingAudio=document.querySelector('#background-music');
+openingAudio.addEventListener('error',()=>{if(sparkStarted&&titleStart===null){sparkStarted=false;sparkButton.disabled=false;}});
+openingAudio.addEventListener('timeupdate',()=>{
+ if(sparkStarted&&titleStart===null&&!complete&&openingAudio.currentTime>=7)titleStart=performance.now();
 });
 function lightVeil(x, y) {
   if (!ready || burnStart !== null || complete) return;
@@ -183,12 +196,15 @@ function frame(now) {
   quotes[0].classList.toggle('active', seconds > .5 && seconds < 5);
   quotes[1].classList.toggle('active', seconds > 6.2 && seconds < 13.5);
   if(burnStart===null){
-   const t=Math.max(0,Math.min(1,(seconds-15.2)/4.8));
+   const titleSeconds=titleStart===null?-1:(now-titleStart)/1000;
+   const t=Math.max(0,Math.min(1,titleSeconds/4.8));
    const ease=t*t*(3-2*t);
    openingTitle.style.opacity=String(ease);openingTitle.style.transform=`scale(${.88+.12*ease})`;
-   if(seconds>=15.2&&!intro.classList.contains('title-visible'))intro.classList.add('title-visible');
+   if(titleSeconds>=0&&!intro.classList.contains('title-visible'))intro.classList.add('title-visible');
+   intro.classList.toggle('spark-ready',seconds>=15.2&&!sparkStarted);
+   sparkButton.tabIndex=seconds>=15.2&&!sparkStarted?0:-1;
   }
-  if (seconds >= 21 && burnStart === null) {
+  if (titleStart!==null && now-titleStart>=5800 && burnStart === null) {
     if(!ready){ready=true;intro.classList.add('awaiting');ignite.tabIndex=0;}
   }
   if (burnStart !== null) {
@@ -201,7 +217,8 @@ function frame(now) {
 }
 // Opening text must never depend on a large, unrelated map asset.
 start=performance.now();
-window.scheduleOpeningMusic?.();
+window.resetOpeningMusic?.();
+  sparkStarted=false;titleStart=null;sparkButton.disabled=false;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).has('map'))finish();
 else animationId=requestAnimationFrame(frame);
 

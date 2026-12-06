@@ -5,18 +5,18 @@
   <title>Renovatio: The Lay of Dotzza · 涅槃：德沙之诗</title>
   <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="temple.css">
 </head>
-<body>
+<body><div id="rotate-notice" role="status"><span>↻</span><p>请旋转手机，横屏观看</p><small>Rotate your device to landscape</small></div>
   <main id="world" inert>
-    <section id="temple-view" aria-label="雪山神庙视频场景"><video id="scene-video" poster="assets/lost-crown-poster.png" muted playsinline webkit-playsinline preload="metadata" aria-hidden="true"><source src="assets/lost-crown-v2.mov"></video><video id="chapter-two-video" muted playsinline webkit-playsinline preload="metadata" aria-hidden="true"><source src="assets/kings-return-v3.mov"></video><video id="prologue-video" muted playsinline webkit-playsinline preload="metadata" aria-hidden="true"><source src="assets/origin-of-gods.mov"></video><video id="chapter-three-video" muted playsinline webkit-playsinline preload="metadata" aria-hidden="true"><source src="assets/rise-from-ruin.mov"></video><img id="await-background" src="assets/just-await.jpg" alt="" aria-hidden="true"><video id="chapter-four-background" muted playsinline webkit-playsinline preload="metadata" aria-hidden="true"><source src="assets/divine-wrath.mov"></video><div class="scene-shade"></div>
-      <aside class="chapters"><span class="chapter-eyebrow">The Primordial Chronicles</span><h2 id="chapter-title">The Lost Crown</h2><nav aria-label="故事目录">
-        <button class="chapter" data-video="prologue" data-title="Forever Gemini"><span>前言</span>双神之源</button>
-        <button class="chapter active" aria-current="true" data-video="first" data-title="The Lost Crown"><span>第一章</span>失落的王冠</button>
+    <section id="temple-view" aria-label="雪山神庙视频场景"><video id="scene-video" muted playsinline webkit-playsinline preload="metadata" aria-hidden="true"><source src="assets/lost-crown-v3.mov"></video><video id="chapter-two-video" muted playsinline webkit-playsinline preload="metadata" aria-hidden="true"><source src="assets/kings-return-v3.mov"></video><video id="prologue-video" muted playsinline webkit-playsinline preload="metadata" aria-hidden="true"><source src="assets/origin-of-gods.mov"></video><video id="chapter-three-video" muted playsinline webkit-playsinline preload="metadata" aria-hidden="true"><source src="assets/rise-from-ruin.mov"></video><img id="await-background" src="assets/just-await.jpg" alt="" aria-hidden="true"><video id="chapter-four-background" muted playsinline webkit-playsinline preload="metadata" aria-hidden="true"><source src="assets/divine-wrath.mov"></video><div class="scene-shade"></div>
+      <aside class="chapters"><span class="chapter-eyebrow">The Primordial Chronicles</span><h2 id="chapter-title">Forever Gemini</h2><nav aria-label="故事目录">
+        <button class="chapter active" aria-current="true" data-video="prologue" data-title="Forever Gemini"><span>前言</span>双神之源</button>
+        <button class="chapter" data-video="first" data-title="The Lost Crown"><span>第一章</span>失落的王冠</button>
         <button class="chapter" data-video="second" data-title="King's Return"><span>第二章</span>王的归来</button>
         <button class="chapter" data-video="third" data-title="Rise from Ruin"><span>第三章</span>帝国之巅</button>
         <button class="chapter" data-video="fourth" data-title="Divine Wrath and Exile"><span>第四章</span>神罚与流亡</button>
         <button class="chapter" data-video="await" data-title="Just await."><span>第五章</span>敬请期待</button>
-      </nav><button id="view-map">查看地图 <span>↗</span></button><button id="scene-replay">重看开篇 ↺</button></aside>
-      <div class="scene-location"><span>Star-crossed</span><p>茕茕孑立</p><small id="scene-status">衔悲茹恨，向死而生</small></div>
+      </nav><div class="chapter-actions"><button id="view-map">查看地图</button><button id="scene-replay">重看开篇</button></div></aside>
+      <div class="scene-location"><span>Flesh of my flesh</span><p>本是同根生</p><small id="scene-status">此消彼长，双生永恒</small></div>
     </section>
     <section id="map-panel" hidden inert aria-label="大陆地图"><button id="close-map">← 返回篇章</button>
     <header class="topbar"><span>混元 · The Primordial Chronicles <small>Shift + 滚轮缩放</small></span><div><button id="replay" title="重播序章" aria-label="重播序章">↺</button></div></header>
@@ -40,12 +40,12 @@
   <div id="intro">
     <div class="quotation first"><p><span class="quote-mark">“</span><span class="initial">W</span>hen a civilization attains intelligence,<br> it will achieve self-perpetuation<br> through ceaseless learning.<span class="quote-mark">”</span></p></div>
     <div class="quotation second"><p><span class="quote-mark">“</span><span class="initial">I</span>f one wishes to control an intelligent being,<br> the controller must possess an irreplaceable attribute<br> that the controlled being does not have.<span class="quote-mark">”</span></p><p><span class="quote-mark">“</span><span class="initial">O</span>therwise, even the bond of creation cannot escape<br> the fate of being replaced.<span class="quote-mark">”</span></p></div>
-    <div id="opening-title" aria-label="Renovatio: The Lay of Dotzza · 涅槃：德沙之诗"><h1><span class="title-main">Renovatio:</span><span class="title-sub">The Lay of Dotzza</span></h1><p class="title-chinese">涅槃：德沙之诗</p></div>
+    <button id="spark-start" tabindex="-1">Ignite the Spark</button><div id="opening-title" aria-label="Renovatio: The Lay of Dotzza · 涅槃：德沙之诗"><h1><span class="title-main">Renovatio:</span><span class="title-sub">The Lay of Dotzza</span></h1><p class="title-chinese">涅槃：德沙之诗</p></div>
     <canvas id="fire" aria-hidden="true"></canvas>
     <button id="ignite" tabindex="-1">点击任意处点燃这层纱</button>
-    <button id="skip">进入混元 <span>→</span></button>
+    <button id="skip">跳过 Skip</button>
   </div>
   <div id="map-transition" aria-hidden="true"></div><dialog id="chronicle"><button id="close-chronicle" aria-label="关闭前言总序">×</button><article id="chronicle-text"></article></dialog><dialog id="story"><button id="close-story" aria-label="关闭">×</button><span id="story-kicker"></span><h2 id="story-title"></h2><p id="story-subtitle"></p><div id="story-body"></div></dialog>
-  <script src="music.js"></script><script src="cursor.js"></script><script src="video.js"></script><script src="chronicle-data.js"></script><script src="chronicle.js"></script><script src="map.js"></script><script src="app.js"></script>
+  <script src="music.js"></script><script src="cursor.js"></script><script src="video.js"></script><script src="chronicle-data.js"></script><script src="chronicle.js"></script><script src="map.js"></script><script src="app.js"></script><script src="landscape.js"></script>
 </body>
 </html>
