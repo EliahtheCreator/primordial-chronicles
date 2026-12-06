@@ -13,6 +13,8 @@ let burnStart = null;
 let ready = false;
 let animationId;
 const ignite = document.querySelector('#ignite');
+const openingTitle=document.querySelector('#opening-title');
+let letteringTexture;
 const burnDuration = 6.5;
 
 
@@ -75,6 +77,7 @@ document.querySelector('#replay').addEventListener('click', () => {
 });
 function lightVeil(x, y) {
   if (!ready || burnStart !== null || complete) return;
+  captureOpeningLettering();
   window.startChapterMusic?.();
   burnStart = performance.now(); ready = false;
   ignite.tabIndex = -1; intro.classList.remove('awaiting');
@@ -86,12 +89,26 @@ intro.addEventListener('click', e => {
   lightVeil(e.detail === 0 ? innerWidth / 2 : e.clientX, e.detail === 0 ? innerHeight / 2 : e.clientY);
 });
 
+function captureOpeningLettering(){
+ if(!gl)return;
+ const sheet=document.createElement('canvas');sheet.width=canvas.width;sheet.height=canvas.height;
+ const ctx=sheet.getContext('2d'),ratio=sheet.width/innerWidth;ctx.scale(ratio,ratio);
+ for(const element of [...openingTitle.querySelectorAll('span,p'),ignite]){
+  const rect=element.getBoundingClientRect(),style=getComputedStyle(element),size=parseFloat(style.fontSize);
+  ctx.font=`${style.fontWeight} ${size}px ${style.fontFamily}`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.letterSpacing=style.letterSpacing==='normal'?'0px':style.letterSpacing;
+  const gradient=ctx.createLinearGradient(rect.left,rect.top,rect.right,rect.bottom);
+  gradient.addColorStop(0,'#896128');gradient.addColorStop(.32,'#c8a566');gradient.addColorStop(.48,'#ecd6a4');gradient.addColorStop(.65,'#a57a36');gradient.addColorStop(1,'#d7b570');
+  ctx.fillStyle=gradient;ctx.fillText(element.textContent,rect.left+rect.width/2,rect.top+rect.height/2);
+ }
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,letteringTexture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sheet);
+}
 function initFire() {
   gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false });
   if (!gl) return;
   const vertex = 'attribute vec2 position;void main(){gl_Position=vec4(position,0.,1.);}';
   const fragment = `precision highp float;
-uniform vec2 resolution;uniform vec2 origin;uniform float time;
+uniform vec2 resolution;uniform vec2 origin;uniform float time;uniform sampler2D lettering;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.;float a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+7.1;a*=.5;}return v;}
@@ -137,6 +154,8 @@ fire=mix(fire,vec3(.93,.67,.22),smoothstep(.65,1.,heat));
 vec3 soot=vec3(.026,.018,.009)*exp(-max(d,0.)*60.)*(.5+grain*.5);
 float alpha=max(cover,clamp(heat+glow,0.,1.));
 vec3 color=mix(soot,fire,clamp(heat,0.,1.))+vec3(.19,.09,.008)*glow;
+vec4 letters=texture2D(lettering,vec2(gl_FragCoord.x/resolution.x,1.-gl_FragCoord.y/resolution.y));
+color=mix(color,letters.rgb,letters.a*cover);
 float fade=1.-smoothstep(.97,1.,progress);
 gl_FragColor=vec4(color,alpha*fade);
 }`;
@@ -147,6 +166,11 @@ gl_FragColor=vec4(color,alpha*fade);
   const buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
   const pos = gl.getAttribLocation(program, 'position'); gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
   timeLocation = gl.getUniformLocation(program,'time'); resolutionLocation = gl.getUniformLocation(program,'resolution'); originLocation = gl.getUniformLocation(program,'origin');
+  letteringTexture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,letteringTexture);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));
+  gl.uniform1i(gl.getUniformLocation(program,'lettering'),0);
   resize();
 }
 function resize() { if (!gl) return; const ratio = Math.min(devicePixelRatio, 1.5); canvas.width = innerWidth*ratio; canvas.height = innerHeight*ratio; gl.viewport(0,0,canvas.width,canvas.height); gl.uniform2f(resolutionLocation,canvas.width,canvas.height); }
@@ -157,7 +181,13 @@ function frame(now) {
   const seconds = (now-start)/1000;
   quotes[0].classList.toggle('active', seconds > .5 && seconds < 5);
   quotes[1].classList.toggle('active', seconds > 6.2 && seconds < 13.5);
-  if (seconds >= 15.5 && burnStart === null) {
+  if(burnStart===null){
+   const t=Math.max(0,Math.min(1,(seconds-15.2)/4.8));
+   const ease=t*t*(3-2*t);
+   openingTitle.style.opacity=String(ease);openingTitle.style.transform=`scale(${.88+.12*ease})`;
+   intro.classList.toggle('title-visible',seconds>=15.2);
+  }
+  if (seconds >= 21 && burnStart === null) {
     ready = true; intro.classList.add('awaiting'); ignite.tabIndex = 0;
   }
   if (burnStart !== null) {
