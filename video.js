@@ -6,7 +6,8 @@
  const location = document.querySelector('.scene-location'), status = document.querySelector('#scene-status');
  function updateLocation(video) {
   const captions = new Map([
-   [sources.first, ['Pamir Sanctuary', '帕冥雪山', '风雪之上，诸神缄默。']],
+   [sources.prologue, ['Flesh of my flesh', '本是同根生', '此消彼长，双生永恒']],
+   [sources.first, ['Star-crossed', '茕茕孑立', '衔悲茹恨，向死而生']],
    [sources.second, ['Sacred Pool of Venus', '维纳斯之池', '神血初醒，命运易途。']],
    [sources.third, ['The Odyssey', '卧薪尝胆', '仇火未熄，王旗再起。']],
    [sources.fourth, ['Defiance against the divine', '破釜沉舟', '神罚临世，王心不屈。']]
@@ -43,6 +44,7 @@
  videos.forEach(v=>{v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('webkit-playsinline','');v.loop=false;v.classList.add('background-video');v.addEventListener('ended',()=>{ended.add(v);v.pause();});});
  layers.forEach(layer=>layer.classList.add('background-video'));
  active.style.opacity='1';
+ updateLocation(active);
  function syncPlayback(){
   const visible=intro.classList.contains('burning')||intro.classList.contains('finished');
   if(visible&&!revealed)restart(active);revealed=visible;
