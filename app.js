@@ -65,11 +65,12 @@ function finish() {
   world.classList.add('visible'); world.inert = false;
   ignite.tabIndex = -1;
 }
-document.querySelector('#skip').addEventListener('click', e => {e.stopPropagation(); window.startChapterMusic?.(); finish();});
+document.querySelector('#skip').addEventListener('click', e => {e.stopPropagation(); finish();});
 document.querySelector('#replay').addEventListener('click', () => {
   showMap(false);
   cancelAnimationFrame(animationId);
   complete = false; ready = false; burnStart = null; start = performance.now();
+  window.scheduleOpeningMusic?.();
   intro.className = ''; canvas.classList.remove('active');
   world.classList.remove('visible'); world.inert = true; ignite.tabIndex = -1;
   quotes.forEach(q => q.classList.remove('active'));
@@ -77,7 +78,7 @@ document.querySelector('#replay').addEventListener('click', () => {
 });
 function lightVeil(x, y) {
   if (!ready || burnStart !== null || complete) return;
-  window.startChapterMusic?.();
+ 
   try{captureOpeningLettering();}catch(error){console.warn('Opening lettering unavailable',error);}
   burnStart = performance.now(); ready = false;
   ignite.tabIndex = -1; intro.classList.remove('awaiting');
@@ -200,6 +201,7 @@ function frame(now) {
 }
 // Opening text must never depend on a large, unrelated map asset.
 start=performance.now();
+window.scheduleOpeningMusic?.();
 if(matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).has('map'))finish();
 else animationId=requestAnimationFrame(frame);
 

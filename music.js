@@ -8,7 +8,7 @@
  const audio=new Audio();audio.id='background-music';audio.preload='auto';audio.volume=.25;document.body.append(audio);
  const toggle=player.querySelector('#music-play'),progress=player.querySelector('#music-progress'),status=player.querySelector('#music-status');let track=0;
  const titles=['Superhero','Viva la Vida','Whisper my name','moog city','Torches'];
- const tracks=['superhero.m4a','track-2.m4a','whisper-v2.m4a','track-4.m4a','torches.m4a'];
+ const tracks=['superhero-v2.m4a','track-2.m4a','whisper-v2.m4a','track-4.m4a','torches.m4a'];
  function load(index){track=(index+tracks.length)%tracks.length;audio.src=`assets/music/${tracks[track]}`;progress.value=0;paint();player.querySelector('#music-title').textContent=titles[track];status.textContent=`${titles[track]}，第 ${track+1} 首，共 ${tracks.length} 首`;}
  function paint(){progress.style.setProperty('--progress',`${progress.value/10}%`);}
  function update(){toggle.innerHTML=audio.paused?play:pause;toggle.setAttribute('aria-label',audio.paused?'播放':'暂停');toggle.title=audio.paused?'播放':'暂停';}
@@ -18,24 +18,27 @@
  function setVolume(){const value=Number(volumeSlider.value)/100;audio.volume=gain?1:value;if(gain)gain.gain.value=value;player.querySelector('#music-volume-value').textContent=Math.round(value*100)+'%';volumeButton.title=`音量 ${Math.round(value*100)}%`;volumeButton.style.opacity=value===0?'.45':'.85';}
  volumeButton.addEventListener('click',()=>{volumePanel.hidden=!volumePanel.hidden;volumeButton.setAttribute('aria-expanded',String(!volumePanel.hidden));});
  volumeSlider.addEventListener('input',setVolume);
- function start(){
+ function start(userInitiated=false){
   // iOS ignores media-element volume; route it through a gain node on first tap.
-  if(iOS&&!context){try{context=new (window.AudioContext||window.webkitAudioContext)();gain=context.createGain();context.createMediaElementSource(audio).connect(gain);gain.connect(context.destination);setVolume();}catch(error){context=null;gain=null;}}
+  if(iOS&&!context&&(userInitiated||navigator.userActivation?.hasBeenActive)){try{context=new (window.AudioContext||window.webkitAudioContext)();gain=context.createGain();context.createMediaElementSource(audio).connect(gain);gain.connect(context.destination);setVolume();}catch(error){context=null;gain=null;}}
   if(context&&context.state==='suspended')context.resume().catch(()=>{});
 audio.play().catch(()=>{status.textContent='暂时无法播放，请再点一次播放。';});}
- toggle.addEventListener('click',e=>{e.stopPropagation();if(audio.paused)start();else audio.pause();});
- player.querySelector('#music-prev').addEventListener('click',()=>{load(track-1);start();});
- player.querySelector('#music-next').addEventListener('click',()=>{load(track+1);start();});
+ toggle.addEventListener('click',e=>{e.stopPropagation();if(audio.paused)start(true);else audio.pause();});
+ player.querySelector('#music-prev').addEventListener('click',()=>{load(track-1);start(true);});
+ player.querySelector('#music-next').addEventListener('click',()=>{load(track+1);start(true);});
  progress.addEventListener('input',()=>{if(Number.isFinite(audio.duration))audio.currentTime=Number(progress.value)/1000*audio.duration;paint();});
  audio.addEventListener('timeupdate',()=>{if(Number.isFinite(audio.duration)){progress.value=audio.currentTime/audio.duration*1000;paint();}});
- audio.addEventListener('play',update);audio.addEventListener('pause',update);audio.addEventListener('ended',()=>{load(track+1);start();});
+ audio.addEventListener('play',update);audio.addEventListener('pause',update);audio.addEventListener('ended',()=>{load(track+1);start(true);});
  audio.addEventListener('error',()=>{status.textContent='音频加载失败，请切换歌曲重试。';});
  player.addEventListener('click',e=>e.stopPropagation());
  // Modal dialogs make ordinary background nodes inert. Keep this single player
  // inside the active dialog, and reinsert it into the top layer above that dialog.
  const intro=document.querySelector('#intro');
- // Called synchronously by the ignition/skip click, preserving mobile activation.
- window.startChapterMusic=()=>{if(audio.paused)start();};
+ let openingTimer;
+ window.scheduleOpeningMusic=()=>{
+  clearTimeout(openingTimer);
+  openingTimer=setTimeout(()=>{if(audio.paused)start();},8000);
+ };
  function keepAccessible(){
   if(!intro.classList.contains('finished')){if(player.matches(':popover-open'))player.hidePopover();return;}
   const modal=[...document.querySelectorAll('dialog[open]')].find(d=>d.matches(':modal'));const parent=modal||document.body;if(player.parentElement!==parent){player.hidePopover();parent.append(player);player.showPopover();}else if(!player.matches(':popover-open'))player.showPopover();}

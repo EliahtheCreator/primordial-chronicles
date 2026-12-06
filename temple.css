@@ -108,3 +108,14 @@ body{overflow:hidden}#world{height:100svh}#temple-view{position:fixed;inset:0;ba
 #intro.burning #fire{z-index:3}
 @media(max-width:650px){#opening-title{padding:24px}#opening-title .title-main{font-size:44px}#opening-title .title-sub{font-size:22px}#opening-title .title-chinese{font-size:16px;margin-top:22px}#intro.title-visible #ignite{top:calc(50% + 125px)}}
 @font-face{font-family:TitleRoman;src:url('assets/Cinzel-Bold.ttf') format('truetype');font-weight:800;font-display:swap}
+#music-player[popover]{width:252px;padding:12px 15px 9px;border:1px solid #e7d7a82c;border-radius:18px;background:linear-gradient(135deg,#d8d5c414,#b9b6a807 55%,#d6cfa210);backdrop-filter:blur(9px) saturate(112%);-webkit-backdrop-filter:blur(9px) saturate(112%);box-shadow:inset 0 1px 0 #fff5db33,inset 0 -1px 0 #cdb77a14,0 5px 22px #00000014;filter:none}
+#gold-cursor .cursor-ring,#gold-cursor .cursor-core{transition:opacity .7s ease,transform .3s ease}
+#gold-cursor.flame .cursor-ring,#gold-cursor.flame .cursor-core{display:block}
+#gold-cursor .cursor-ring,#gold-cursor .cursor-core{opacity:1}
+#gold-cursor canvas,#gold-cursor.flame canvas{display:block;opacity:0;transition:opacity .7s ease}
+#gold-cursor.flame.flame-loaded .cursor-ring,#gold-cursor.flame.flame-loaded .cursor-core{opacity:0}
+#gold-cursor.flame.flame-loaded canvas{opacity:1}
+#intro.awaiting #ignite{animation:ignite-breathe 3.6s ease-in-out infinite}
+@keyframes ignite-breathe{0%,100%{opacity:.35}50%{opacity:1}}
+@media(max-width:650px){#music-player[popover]{width:220px;padding:10px 12px 7px;border-radius:16px}}
+@media(prefers-reduced-motion:reduce){#intro.awaiting #ignite{animation:none;opacity:1}}
