@@ -7,8 +7,9 @@
  document.body.append(player);
  const audio=new Audio();audio.id='background-music';audio.preload='metadata';audio.volume=.25;document.body.append(audio);
  const toggle=player.querySelector('#music-play'),progress=player.querySelector('#music-progress'),status=player.querySelector('#music-status');let track=0;
- const titles=['On Time','Viva la Vida','Whisper my name','moog city'];
- function load(index){track=(index+4)%4;audio.src=`assets/music/track-${track+1}.m4a`;progress.value=0;paint();player.querySelector('#music-title').textContent=titles[track];status.textContent=`${titles[track]}，第 ${track+1} 首，共 4 首`;}
+ const titles=['Superhero','Viva la Vida','Whisper my name','moog city'];
+ const tracks=['superhero.m4a','track-2.m4a','whisper-v2.m4a','track-4.m4a'];
+ function load(index){track=(index+4)%4;audio.src=`assets/music/${tracks[track]}`;progress.value=0;paint();player.querySelector('#music-title').textContent=titles[track];status.textContent=`${titles[track]}，第 ${track+1} 首，共 4 首`;}
  function paint(){progress.style.setProperty('--progress',`${progress.value/10}%`);}
  function update(){toggle.innerHTML=audio.paused?play:pause;toggle.setAttribute('aria-label',audio.paused?'播放':'暂停');toggle.title=audio.paused?'播放':'暂停';}
  const volumeButton=player.querySelector('#music-volume-button'),volumePanel=player.querySelector('#music-volume-panel'),volumeSlider=player.querySelector('#music-volume');
