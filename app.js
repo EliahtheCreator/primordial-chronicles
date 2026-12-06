@@ -63,7 +63,7 @@ function finish() {
   world.classList.add('visible'); world.inert = false;
   ignite.tabIndex = -1;
 }
-document.querySelector('#skip').addEventListener('click', e => {e.stopPropagation(); finish();});
+document.querySelector('#skip').addEventListener('click', e => {e.stopPropagation(); window.startChapterMusic?.(); finish();});
 document.querySelector('#replay').addEventListener('click', () => {
   showMap(false);
   cancelAnimationFrame(animationId);
@@ -75,6 +75,7 @@ document.querySelector('#replay').addEventListener('click', () => {
 });
 function lightVeil(x, y) {
   if (!ready || burnStart !== null || complete) return;
+  window.startChapterMusic?.();
   burnStart = performance.now(); ready = false;
   ignite.tabIndex = -1; intro.classList.remove('awaiting');
   if (gl) gl.uniform2f(originLocation, x / innerWidth, 1 - y / innerHeight);

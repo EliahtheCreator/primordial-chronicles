@@ -4,7 +4,7 @@
  const play=icon('<path d="m8 5 11 7-11 7z"/>'),pause=icon('<path d="M8 5v14M16 5v14"/>');
  const volumeIcon=icon('<path d="M11 5 6 9H3v6h3l5 4zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>');
  player.innerHTML=`<div id="music-title" aria-live="polite"></div><div class="music-timeline"><input id="music-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="音乐播放进度"><button id="music-volume-button" aria-label="调节音量" title="调节音量" aria-expanded="false" aria-controls="music-volume-panel">${volumeIcon}</button><div id="music-volume-panel" hidden><input id="music-volume" type="range" min="0" max="100" value="25" aria-label="音量"><output id="music-volume-value">25%</output></div></div><div class="music-controls"><button id="music-prev" aria-label="上一首" title="上一首">${icon('<path d="M6 5v14M18 5 8 12l10 7z"/>')}</button><button id="music-play" aria-label="播放" title="播放">${play}</button><button id="music-next" aria-label="下一首" title="下一首">${icon('<path d="M18 5v14M6 5l10 7-10 7z"/>')}</button></div><span id="music-status" class="sr-only" aria-live="polite"></span>`;
- document.body.append(player);player.showPopover();
+ document.body.append(player);
  const audio=new Audio();audio.id='background-music';audio.preload='metadata';audio.volume=.25;document.body.append(audio);
  const toggle=player.querySelector('#music-play'),progress=player.querySelector('#music-progress'),status=player.querySelector('#music-status');let track=0;
  const titles=['On Time','Viva la Vida','Whisper my name','moog city'];
@@ -32,7 +32,12 @@ audio.play().catch(()=>{status.textContent='暂时无法播放，请再点一次
  player.addEventListener('click',e=>e.stopPropagation());
  // Modal dialogs make ordinary background nodes inert. Keep this single player
  // inside the active dialog, and reinsert it into the top layer above that dialog.
- function keepAccessible(){const modal=[...document.querySelectorAll('dialog[open]')].find(d=>d.matches(':modal'));const parent=modal||document.body;if(player.parentElement!==parent){player.hidePopover();parent.append(player);player.showPopover();}else if(!player.matches(':popover-open'))player.showPopover();}
- new MutationObserver(keepAccessible).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
- load(0);update();
+ const intro=document.querySelector('#intro');
+ // Called synchronously by the ignition/skip click, preserving mobile activation.
+ window.startChapterMusic=()=>{if(audio.paused)start();};
+ function keepAccessible(){
+  if(!intro.classList.contains('finished')){if(player.matches(':popover-open'))player.hidePopover();return;}
+  const modal=[...document.querySelectorAll('dialog[open]')].find(d=>d.matches(':modal'));const parent=modal||document.body;if(player.parentElement!==parent){player.hidePopover();parent.append(player);player.showPopover();}else if(!player.matches(':popover-open'))player.showPopover();}
+ const observer=new MutationObserver(keepAccessible);observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});observer.observe(intro,{attributes:true,attributeFilter:['class']});
+ load(0);update();keepAccessible();
 })();

@@ -95,3 +95,4 @@ body{overflow:hidden}#world{height:100svh}#temple-view{position:fixed;inset:0;ba
 #music-volume-panel[hidden]{display:none}
 #music-volume{width:90px;height:20px;accent-color:#c9ad72;background:transparent}#music-volume-value{font:10px IntroCinzel,serif;width:32px;text-align:right}
 @media(max-width:650px){#music-player[popover]{width:194px;gap:1px}#music-title{font-size:10px}.music-controls{gap:14px}}
+#music-player[popover]:not(:popover-open){display:none}
