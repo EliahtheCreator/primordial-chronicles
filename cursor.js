@@ -39,5 +39,14 @@
  function draw(now){requestAnimationFrame(draw);const dt=Math.min(50,now-previous||16);previous=now;const follow=1-Math.exp(-dt/90);rx+=(x-rx)*follow;ry+=(y-ry)*follow;
  cursor.style.left=rx+'px';cursor.style.top=ry+'px';core.style.translate=`${x-rx}px ${y-ry}px`;canvas.style.translate=`${x-rx}px ${y-ry}px`;
  if(!burning||!visible||document.hidden||flame.readyState<2)return;ctx.clearRect(0,0,88,128);ctx.drawImage(flame,flame.videoWidth*.47,flame.videoHeight*.46,flame.videoWidth*.27,flame.videoHeight*.35,0,0,88,128);
+ // Convert the recording's black matte to real alpha, including soft flame edges.
+ const pixels=ctx.getImageData(0,0,88,128),data=pixels.data;
+ for(let i=0;i<data.length;i+=4){
+  const brightness=Math.max(data[i],data[i+1],data[i+2]);
+  const alpha=Math.max(0,Math.min(1,(brightness-22)/233));
+  data[i+3]=Math.round(alpha*255);
+  if(alpha>0){data[i]=Math.min(255,data[i]/alpha);data[i+1]=Math.min(255,data[i+1]/alpha);data[i+2]=Math.min(255,data[i+2]/alpha);}
+ }
+ ctx.putImageData(pixels,0,0);
  }requestAnimationFrame(draw);mode();
 })();
