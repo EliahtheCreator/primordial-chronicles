@@ -1,4 +1,14 @@
 (() => {
+ const touches=new Map();
+ document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')touches.set(e.pointerId,{x:e.clientX,y:e.clientY});},{passive:true});
+ document.addEventListener('pointercancel',e=>touches.delete(e.pointerId),{passive:true});
+ document.addEventListener('pointerup',e=>{
+  const point=touches.get(e.pointerId);touches.delete(e.pointerId);
+  if(!point||Math.hypot(e.clientX-point.x,e.clientY-point.y)>12)return;
+  const ripple=document.createElement('div');ripple.className='touch-ripple';ripple.setAttribute('aria-hidden','true');ripple.setAttribute('popover','manual');
+  ripple.style.left=e.clientX+'px';ripple.style.top=e.clientY+'px';ripple.innerHTML='<i></i><i></i><i></i>';
+  document.body.append(ripple);ripple.showPopover();setTimeout(()=>ripple.remove(),950);
+ },{passive:true});
  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
  const cursor=document.createElement('div');cursor.id='gold-cursor';cursor.setAttribute('aria-hidden','true');cursor.setAttribute('popover','manual');
  cursor.innerHTML='<span class="cursor-ring"></span><span class="cursor-core"></span><canvas width="88" height="128"></canvas>';

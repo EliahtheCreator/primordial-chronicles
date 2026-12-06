@@ -18,7 +18,7 @@ const burnDuration = 6.5;
 
 const stories = {
   podde: ['THE FALLEN CROWN', 'Poddé Kingdom', '波德王国 · 伊尔城', '庞都王朝宗室的旁支，在漫长岁月中衰落。三代王室守着伊尔城，直至红龙纪元9972年，强邻一夜攻破城池。', '德沙抱着七岁的女儿逃离火海。父母、妻子在城破时的乱兵中丧命，而散落故土的旧民仍在等待他们的王归来。'],
-  vardun: ['THE BORDER OF WAR', 'Vardun Dominion', '瓦尔敦领国', '波德西南疆域的强大邻国。铁骑越过边境，伊尔城在一夜之间陷落。', '瓦尔敦为地图暂定名称，强邻的具体历史尚待书写。'],
+  vardun: ['THE BORDER OF WAR', 'Vardun Dominion', '瓦尔敦领国', '波德西南疆域的强大邻国。铁骑越过边境，伊尔城在一夜之间陷落。'],
   temple: ['THE PRICE OF BLOOD', 'Temple of Pamir', '帕冥雪山 · 雪神庙', '德沙跋涉至混元边缘，本想献出自己的性命，让女儿继承力量。神庙却要求献上他最爱的人。', '女儿误解了父亲的目光，于夜间独自登上祭坛。金色的维纳斯之池随之涌现，一滴黑色神血落入其中。德沙活了下来。'],
   pondo: ['THE FIRST THRONE', 'Pondo Dynasty', '庞都王朝', '人类的第一个王朝，也是混元大陆最强大的王朝。诸附庸国环绕其疆域，北方雪山俯瞰王都。', '女皇比洛琪曾在此登上权力之巅。她从统治中得出自己的判断：长久安稳会使文明腐化。她因此选择与混沌之神结盟。'],
   chaos: ['THE WILL OF CHAOS', 'Abiophler', '阿比奥弗勒 · 混沌之神', '造神者埃韦里亚维的混沌理念化身。祂相信危机会迫使生命团结、学习，并在一次次动荡中延续文明。', '祂与凡人女皇比洛琪生下半神托布勒格特瓦斯达，让懂得人性的神裔替祂在人间践行意志。'],
@@ -27,7 +27,7 @@ const stories = {
 };
 
 const dialog = document.querySelector('#story');
-function openStory(key) {
+function openStory(key, anchor) {
   const [kicker, title, subtitle, ...paragraphs] = stories[key];
   document.querySelector('#story-kicker').textContent = kicker;
   document.querySelector('#story-title').textContent = title;
@@ -35,12 +35,26 @@ function openStory(key) {
   document.querySelector('#story-body').replaceChildren(...paragraphs.map(text => {
     const p = document.createElement('p'); p.textContent = text; return p;
   }));
-  dialog.showModal();
+  if(!dialog.open)dialog.show();
+  const rect=anchor.getBoundingClientRect();
+  const right=innerWidth-rect.right, left=rect.left;
+  const side=right>=left?'right':'left';
+  const space=side==='right'?right:left;
+  const width=Math.max(150,Math.min(320,space-24,innerWidth-24));
+  dialog.style.width=width+'px';
+  const x=side==='right'?rect.right+12:rect.left-width-12;
+  dialog.style.left=Math.max(10,Math.min(innerWidth-width-10,x))+'px';
+  const height=dialog.getBoundingClientRect().height;
+  dialog.style.top=Math.max(12,Math.min(innerHeight-height-12,rect.top+rect.height/2-height/2))+'px';
+  dialog.animate([{opacity:0,translate:side==='right'?'-8px 0':'8px 0'},{opacity:1,translate:'0 0'}],{duration:230,easing:'ease-out'});
 }
-document.querySelectorAll('[data-place]').forEach(button => button.addEventListener('click', () => openStory(button.dataset.place)));
+document.querySelectorAll('[data-place]').forEach(button => button.addEventListener('click', () => openStory(button.dataset.place,button)));
 
 document.querySelector('#close-story').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', e => { if (e.target === dialog && (e.clientX < dialog.getBoundingClientRect().left || e.clientX > dialog.getBoundingClientRect().right || e.clientY < dialog.getBoundingClientRect().top || e.clientY > dialog.getBoundingClientRect().bottom)) dialog.close(); });
+document.addEventListener('click',e=>{if(dialog.open&&!dialog.contains(e.target)&&!e.target.closest('[data-place]'))dialog.close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dialog.open){dialog.close();e.preventDefault();}});
+document.querySelector('.atlas-space').addEventListener('scroll',()=>{if(dialog.open)dialog.close();});
+addEventListener('resize',()=>{if(dialog.open)dialog.close();});
 
 function finish() {
   complete = true; ready = false;
@@ -175,7 +189,7 @@ async function showMap(open) {
 }
 document.querySelector('#view-map').addEventListener('click',()=>showMap(true));
 document.querySelector('#close-map').addEventListener('click',()=>showMap(false));
-addEventListener('keydown',e=>{if(e.key==='Escape' && !dialog.open && !mapPanel.hidden)showMap(false);});
+addEventListener('keydown',e=>{if(e.key==='Escape' && !e.defaultPrevented && !dialog.open && !mapPanel.hidden)showMap(false);});
 document.querySelector('#scene-replay').addEventListener('click',()=>document.querySelector('#replay').click());
 let titleTimer;
 function setChapterTitle(text) {
