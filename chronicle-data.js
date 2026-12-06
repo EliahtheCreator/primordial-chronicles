@@ -6,7 +6,7 @@ window.chronicleData=[
   },
   {
     "zh": "本篇按时间顺序，梳理从创世到故事当下的关键节点：造神者的来历、双神的降生、半神的出世，以及德沙的身世。正文各节展开的是设定细节，前言只交代“什么时候、发生了什么”。",
-    "en": "This preface follows the chronology from creation to the present: the origins of the Godmaker, the birth of the twin gods, the coming of the demigod, and Desha's ancestry. The sections that follow develop the setting in detail; the preface establishes when events occurred and what happened.",
+    "en": "This preface follows the chronology from creation to the present: the origins of the Godmaker, the birth of the twin gods, the coming of the demigod, and Dotzza's ancestry. The sections that follow develop the setting in detail; the preface establishes when events occurred and what happened.",
     "heading": false
   },
   {
@@ -21,7 +21,7 @@ window.chronicleData=[
   },
   {
     "zh": "现在所处的纪元叫红龙纪元，已经走到第九千九百七十二年——距这个纪元的尽头只剩二十八年。德沙的故事，就卡在一个纪元的末尾上。",
-    "en": "The present era is the Red Dragon Era, now in its 9,972nd year. Only twenty-eight years remain before its end. Desha's story stands at the threshold of an era's conclusion.",
+    "en": "The present era is the Red Dragon Era, now in its 9,972nd year. Only twenty-eight years remain before its end. Dotzza's story stands at the threshold of an era's conclusion.",
     "heading": false
   },
   {
@@ -116,7 +116,7 @@ window.chronicleData=[
   },
   {
     "zh": "现在（红龙纪元 9972 年）：德沙的身世",
-    "en": "The Present, Red Dragon Year 9972: Desha's Origins",
+    "en": "The Present, Red Dragon Year 9972: Dotzza's Origins",
     "heading": true
   },
   {
@@ -131,12 +131,12 @@ window.chronicleData=[
   },
   {
     "zh": "德沙出身波德王室血脉，这是庞都王朝宗室的旁支。两千多年过去，波德王室早已败落，三代只替他守着一座都城——伊尔城。",
-    "en": "Desha descended from the royal house of Poddé, a collateral branch of the Pondo imperial family. After more than two thousand years of decline, three generations of his family had preserved only one capital for him: Yier City.",
+    "en": "Dotzza descended from the royal house of Poddé, a collateral branch of the Pondo imperial family. After more than two thousand years of decline, three generations of his family had preserved only one capital for him: Yier City.",
     "heading": false
   },
   {
     "zh": "红龙纪元9972年，邦国被强邻一夜吞灭，城破那日，族人大多死于乱兵，父母、妻子都在伊尔城的乱兵中丧命，他抱着刚满 7 岁的女儿冲出火海，身边再无一个至亲。",
-    "en": "In Red Dragon Year 9972, a stronger neighbor conquered the kingdom overnight. Most of Desha's kin died amid the invading soldiers; his parents and wife were killed in the chaos in Yier City. Carrying his seven-year-old daughter, he escaped the flames. No other close family remained at his side.",
+    "en": "In Red Dragon Year 9972, a stronger neighbor conquered the kingdom overnight. Most of Dotzza's kin died amid the invading soldiers; his parents and wife were killed in the chaos in Yier City. Carrying his seven-year-old daughter, he escaped the flames. No other close family remained at his side.",
     "heading": false
   },
   {
@@ -146,7 +146,7 @@ window.chronicleData=[
   },
   {
     "zh": "散在各城的旧族旧民还留在原地，被强邻践踏、驱使，过的着非人的日子。他们誓死效忠德沙这条王室血脉，认定他会带着神予之力归来——而德沙，也确实是揣着这个使命走的。",
-    "en": "His scattered former subjects remained in their cities, trampled and enslaved by the conquerors. They swore loyalty to Desha's royal blood and believed he would return with divine power. Their deliverance was the mission he carried with him.",
+    "en": "His scattered former subjects remained in their cities, trampled and enslaved by the conquerors. They swore loyalty to Dotzza's royal blood and believed he would return with divine power. Their deliverance was the mission he carried with him.",
     "heading": false
   },
   {
@@ -166,7 +166,7 @@ window.chronicleData=[
   },
   {
     "zh": "德沙被守庙者收留，在宫殿里住下。终于有一天，他独自走进神庙，跪在半神托布勒格特瓦斯达的雕像前。",
-    "en": "The guardians sheltered Desha in the palaces. At last, he entered the temple alone and knelt before the statue of Toblegertvasda.",
+    "en": "The guardians sheltered Dotzza in the palaces. At last, he entered the temple alone and knelt before the statue of Toblegertvasda.",
     "heading": false
   },
   {
@@ -176,7 +176,7 @@ window.chronicleData=[
   },
   {
     "zh": "他原本以为，献祭就是献出自己的性命。所以跪下去的时候他没有半分犹豫。可雕像告诉他：献祭者要献出的不是自身，而是他在这世上最爱的人。",
-    "en": "Desha had believed sacrifice meant surrendering his own life, and he knelt without hesitation. But the statue told him that the offering must be the person he loved most in the world.",
+    "en": "Dotzza had believed sacrifice meant surrendering his own life, and he knelt without hesitation. But the statue told him that the offering must be the person he loved most in the world.",
     "heading": false
   },
   {
@@ -196,7 +196,7 @@ window.chronicleData=[
   },
   {
     "zh": "德沙发现时，一切已经无法挽回。他悲痛欲绝。在无尽的嘶吼中，脚下逐渐漫起了泛着金光的水。水越积越多——维纳斯之池形成了，这证明献祭成功。雕像的眼睛里，流出了一滴黑色的血，坠落在水池中，在维纳斯池的沐浴下，万分之一神血进入了他的身体——冰冷的混沌之力在他的血脉里醒了。",
-    "en": "By the time Desha discovered what had happened, nothing could be undone. As he cried out in anguish, golden water rose around his feet, gathering into the Sacred Pool of Venus: proof that the sacrifice had succeeded. A single drop of black blood flowed from the statue's eyes into the pool. Bathing in its waters, Desha received one ten-thousandth divine blood. The cold power of chaos awakened in his veins.",
+    "en": "By the time Dotzza discovered what had happened, nothing could be undone. As he cried out in anguish, golden water rose around his feet, gathering into the Sacred Pool of Venus: proof that the sacrifice had succeeded. A single drop of black blood flowed from the statue's eyes into the pool. Bathing in its waters, Dotzza received one ten-thousandth divine blood. The cold power of chaos awakened in his veins.",
     "heading": false
   },
   {
@@ -361,7 +361,7 @@ window.chronicleData=[
   },
   {
     "zh": "德沙并非半神血脉后裔。他来到托布勒格特瓦斯达的神庙举行献祭，这是获得半神认可、获取神血的前置条件。这场献祭，他献出了自己最爱的女儿作为祭品。仪式之后，他在维纳斯之池沐浴，得到半神认可，体内被注入万分之一神血。",
-    "en": "Desha is not descended from the demigod. He came to Toblegertvasda's temple to perform a sacrifice, the prerequisite for divine recognition and blood. His beloved daughter was the offering in that sacrifice. Afterward, he bathed in the Sacred Pool of Venus, received the demigod's recognition, and was infused with one ten-thousandth divine blood.",
+    "en": "Dotzza is not descended from the demigod. He came to Toblegertvasda's temple to perform a sacrifice, the prerequisite for divine recognition and blood. His beloved daughter was the offering in that sacrifice. Afterward, he bathed in the Sacred Pool of Venus, received the demigod's recognition, and was infused with one ten-thousandth divine blood.",
     "heading": false
   },
   {
@@ -371,17 +371,17 @@ window.chronicleData=[
   },
   {
     "zh": "献祭的核心作用：每一次献祭，都会为半神托布勒格特瓦斯达冲破结界增添一分力量。而且能量是双向挂钩的：献祭者（德沙）后续的影响力、势力越强，半神突破结界的能量就会同步飙升。",
-    "en": "Each sacrifice adds to Toblegertvasda's strength to break the barrier. Their power remains linked: the greater Desha's subsequent influence and dominion, the more rapidly the demigod's barrier-breaking energy rises.",
+    "en": "Each sacrifice adds to Toblegertvasda's strength to break the barrier. Their power remains linked: the greater Dotzza's subsequent influence and dominion, the more rapidly the demigod's barrier-breaking energy rises.",
     "heading": false
   },
   {
     "zh": "这里还有一条关键规则：一旦献祭者死亡，半神身上积累的破界能量就会彻底消散。因此托布勒格特瓦斯达想要成功冲破结界，就必须保证献祭者德沙活下去。这也是半神与无上之主里亚瓦之间的一场博弈：里亚瓦要抓捕德沙，切断能量；半神则要护住德沙，保住这份破界之力。",
-    "en": "One crucial rule governs this bond: if the sacrificial follower dies, the accumulated barrier-breaking energy vanishes completely. Toblegertvasda must therefore keep Desha alive. This creates a contest with Riyava, who seeks to capture Desha and sever the flow of energy, while the demigod protects him to preserve it.",
+    "en": "One crucial rule governs this bond: if the sacrificial follower dies, the accumulated barrier-breaking energy vanishes completely. Toblegertvasda must therefore keep Dotzza alive. This creates a contest with Riyava, who seeks to capture Dotzza and sever the flow of energy, while the demigod protects him to preserve it.",
     "heading": false
   },
   {
     "zh": "正因如此，托布勒格特瓦斯达才会赐予德沙神血，让德沙自身变强，拥有自保的能力，在危机时刻能够勉强抵御追捕。",
-    "en": "For this reason, Toblegertvasda grants Desha divine blood, making him strong enough to defend himself and offer some resistance when pursued.",
+    "en": "For this reason, Toblegertvasda grants Dotzza divine blood, making him strong enough to defend himself and offer some resistance when pursued.",
     "heading": false
   },
   {
@@ -391,7 +391,7 @@ window.chronicleData=[
   },
   {
     "zh": "军事头脑爆发：混沌之力在战争事件中激发他的统帅天赋，运筹帷幄，擅长布局、指挥大军，成长为顶尖军事统帅。",
-    "en": "Military genius: chaos awakens Desha's gift for command through war. He masters strategy, planning, and the direction of armies, becoming an exceptional commander.",
+    "en": "Military genius: chaos awakens Dotzza's gift for command through war. He masters strategy, planning, and the direction of armies, becoming an exceptional commander.",
     "heading": false
   },
   {
@@ -431,7 +431,7 @@ window.chronicleData=[
   },
   {
     "zh": "双重触发条件 → 燃烧之心：当愤怒抵达临界点，同时自身势力扩张到极致，两个条件同时满足，就会触发燃烧之心。触发后，德沙自身也会被混沌力量由内而外摧毁：心脏先燃起火焰，随后全身被火焰吞噬，自内而外焚灭。",
-    "en": "The Burning Heart requires two conditions at once: anger must reach its critical threshold while Desha's dominion reaches its utmost extent. When both coincide, chaos destroys him from within. His heart ignites first, then flames consume his entire body.",
+    "en": "The Burning Heart requires two conditions at once: anger must reach its critical threshold while Dotzza's dominion reaches its utmost extent. When both coincide, chaos destroys him from within. His heart ignites first, then flames consume his entire body.",
     "heading": false
   },
   {
@@ -441,12 +441,12 @@ window.chronicleData=[
   },
   {
     "zh": "其一，半神还需要源源不断的活人作为后续献祭的祭品。德沙大肆屠杀同类，等于亲手减少可供献祭的人选，损害半神的利益。",
-    "en": "First, the demigod still needs living people for future sacrifices. By slaughtering others indiscriminately, Desha reduces the pool of potential offerings and harms the demigod's interests.",
+    "en": "First, the demigod still needs living people for future sacrifices. By slaughtering others indiscriminately, Dotzza reduces the pool of potential offerings and harms the demigod's interests.",
     "heading": false
   },
   {
     "zh": "其二，半神需要的是一个听话、可控的献祭者。杀人越多，德沙野心暴涨、性情狂暴，势力不断膨胀，逐渐脱离掌控，不再听从半神的安排。",
-    "en": "Second, the demigod needs an obedient, controllable follower. As Desha kills, his ambition, violence, and dominion grow. He slips beyond control and ceases to obey.",
+    "en": "Second, the demigod needs an obedient, controllable follower. As Dotzza kills, his ambition, violence, and dominion grow. He slips beyond control and ceases to obey.",
     "heading": false
   },
   {
@@ -456,7 +456,7 @@ window.chronicleData=[
   },
   {
     "zh": "德沙凭借神血建立德沙帝国，帝国发展至巅峰，他的势力与影响力暴涨，托布勒格特瓦斯达的破界能量也跟着飞速上涨，半神冲破结界的概率大幅提升，这股能量威胁到里亚瓦与阿比奥弗勒的动态平衡，这才惊动了无上之主里亚瓦。",
-    "en": "With divine blood, Desha founds the Desha Empire. At its height, his influence and power surge, accelerating Toblegertvasda's barrier-breaking energy and greatly increasing his chances of escape. That energy threatens the balance between Riyava and Abiophler, drawing the Supreme Lord's attention.",
+    "en": "With divine blood, Dotzza founds the Dotzza Empire. At its height, his influence and power surge, accelerating Toblegertvasda's barrier-breaking energy and greatly increasing his chances of escape. That energy threatens the balance between Riyava and Abiophler, drawing the Supreme Lord's attention.",
     "heading": false
   },
   {
@@ -471,7 +471,7 @@ window.chronicleData=[
   },
   {
     "zh": "他们的目标不是毁灭德沙帝国，而是抓捕德沙，将他送往遥远的放逐之地，切断这股不断暴涨的破界能量，让万物回归本真，维系混元的平衡。",
-    "en": "Their goal is to capture Desha and take him to a distant place of exile, rather than destroy his empire. By cutting off the rapidly growing barrier-breaking energy, they seek to restore all things to their original nature and preserve the balance of the Primordial World.",
+    "en": "Their goal is to capture Dotzza and take him to a distant place of exile, rather than destroy his empire. By cutting off the rapidly growing barrier-breaking energy, they seek to restore all things to their original nature and preserve the balance of the Primordial World.",
     "heading": false
   }
 ];
