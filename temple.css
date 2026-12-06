@@ -126,6 +126,13 @@ body{overflow:hidden}#world{height:100svh}#temple-view{position:fixed;inset:0;ba
 .map-top-actions #close-map,.map-top-actions #prologue{position:static;font-size:16px;padding:8px 0;border:0;align-self:auto}
 #spark-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 clamp(22px,3vw,36px) IntroCinzel,serif;color:#c7ac72;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity 1.8s;z-index:4;padding:24px}
 #intro.spark-ready #spark-start{opacity:1;visibility:visible}#intro.burning #spark-start{visibility:hidden}
+#spark-background{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 43%,transparent 12%,#0005 48%,#000 100%),linear-gradient(#0002,#0006),url('assets/spark-painting.jpeg') center 48%/cover no-repeat;opacity:0;transition:opacity 2s ease;pointer-events:none}
+#intro.spark-scene #spark-background{opacity:1}
+#spark-start{top:72%;transition:opacity 1.2s ease,visibility 1.2s;letter-spacing:0;text-shadow:0 2px 16px #000}
+#intro.spark-ready #spark-start{transition-delay:1.7s;animation:spark-breathe 3.6s 3s ease-in-out infinite}
+@keyframes spark-breathe{0%,100%{opacity:1}50%{opacity:.4}}
+#gold-cursor{mix-blend-mode:normal}
+#gold-cursor canvas{mix-blend-mode:screen}
 #rotate-notice{display:none}
 @media(hover:none) and (orientation:portrait){#rotate-notice{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#060808;color:#d0b980;text-align:center}#rotate-notice span{font-size:56px}#rotate-notice p{font-size:17px;margin:25px 0 12px}#rotate-notice small{font:12px IntroCinzel,serif}}
 @media(hover:none) and (orientation:landscape) and (max-height:600px){.chapters{top:5%;left:5%;width:255px}.chapter-eyebrow{font-size:7px}.chapters h2{font-size:25px;min-height:57px;margin:8px 0 8px}.chapters nav{gap:2px}.chapter{padding:6px 0;font-size:12px}.chapter span{font-size:9px}.chapter-actions{margin-top:8px;padding-top:5px}.chapter-actions #view-map,.chapter-actions #scene-replay{font-size:11px}.scene-location{bottom:5%}.scene-location p{font-size:14px;margin:10px 0}.scene-location small{font-size:9px}#music-player[popover]{bottom:30vh;width:210px;padding:8px 12px}#music-title{font-size:10px}#opening-title .title-main{font-size:56px}#opening-title .title-sub{font-size:28px}#opening-title .title-chinese{font-size:18px;margin-top:14px}#intro.title-visible #ignite{top:calc(50% + 115px)}.quotation p,.second p{font-size:17px;line-height:1.7}.map-top-actions{padding-top:4px}.map-top-actions #close-map,.map-top-actions #prologue{font-size:14px;padding:5px}.topbar{height:36px}#map-panel footer{padding:6px 4%;font-size:8px}}
