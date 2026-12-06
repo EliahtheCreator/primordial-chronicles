@@ -2,14 +2,26 @@
  const player=document.createElement('div');player.id='music-player';player.setAttribute('popover','manual');player.setAttribute('role','group');player.setAttribute('aria-label','背景音乐播放器');
  const icon=(body)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
  const play=icon('<path d="m8 5 11 7-11 7z"/>'),pause=icon('<path d="M8 5v14M16 5v14"/>');
- player.innerHTML=`<button id="music-prev" aria-label="上一首" title="上一首">${icon('<path d="M6 5v14M18 5 8 12l10 7z"/>')}</button><button id="music-play" aria-label="播放" title="播放">${play}</button><input id="music-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="音乐播放进度"><button id="music-next" aria-label="下一首" title="下一首">${icon('<path d="M18 5v14M6 5l10 7-10 7z"/>')}</button><span id="music-status" class="sr-only" aria-live="polite"></span>`;
+ const volumeIcon=icon('<path d="M11 5 6 9H3v6h3l5 4zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>');
+ player.innerHTML=`<div id="music-title" aria-live="polite"></div><div class="music-timeline"><input id="music-progress" type="range" min="0" max="1000" step="1" value="0" aria-label="音乐播放进度"><button id="music-volume-button" aria-label="调节音量" title="调节音量" aria-expanded="false" aria-controls="music-volume-panel">${volumeIcon}</button><div id="music-volume-panel" hidden><input id="music-volume" type="range" min="0" max="100" value="25" aria-label="音量"><output id="music-volume-value">25%</output></div></div><div class="music-controls"><button id="music-prev" aria-label="上一首" title="上一首">${icon('<path d="M6 5v14M18 5 8 12l10 7z"/>')}</button><button id="music-play" aria-label="播放" title="播放">${play}</button><button id="music-next" aria-label="下一首" title="下一首">${icon('<path d="M18 5v14M6 5l10 7-10 7z"/>')}</button></div><span id="music-status" class="sr-only" aria-live="polite"></span>`;
  document.body.append(player);player.showPopover();
- const audio=new Audio();audio.id='background-music';audio.preload='metadata';audio.volume=.55;document.body.append(audio);
- const toggle=player.querySelector('#music-play'),progress=player.querySelector('input'),status=player.querySelector('#music-status');let track=0;
- function load(index){track=(index+4)%4;audio.src=`assets/music/track-${track+1}.m4a`;progress.value=0;paint();status.textContent=`第 ${track+1} 首，共 4 首`;}
+ const audio=new Audio();audio.id='background-music';audio.preload='metadata';audio.volume=.25;document.body.append(audio);
+ const toggle=player.querySelector('#music-play'),progress=player.querySelector('#music-progress'),status=player.querySelector('#music-status');let track=0;
+ const titles=['On Time','Viva la Vida','Whisper my name','moog city'];
+ function load(index){track=(index+4)%4;audio.src=`assets/music/track-${track+1}.m4a`;progress.value=0;paint();player.querySelector('#music-title').textContent=titles[track];status.textContent=`${titles[track]}，第 ${track+1} 首，共 4 首`;}
  function paint(){progress.style.setProperty('--progress',`${progress.value/10}%`);}
  function update(){toggle.innerHTML=audio.paused?play:pause;toggle.setAttribute('aria-label',audio.paused?'播放':'暂停');toggle.title=audio.paused?'播放':'暂停';}
- function start(){audio.play().catch(()=>{status.textContent='暂时无法播放，请再点一次播放。';});}
+ const volumeButton=player.querySelector('#music-volume-button'),volumePanel=player.querySelector('#music-volume-panel'),volumeSlider=player.querySelector('#music-volume');
+ let context,gain;
+ const iOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ function setVolume(){const value=Number(volumeSlider.value)/100;audio.volume=gain?1:value;if(gain)gain.gain.value=value;player.querySelector('#music-volume-value').textContent=Math.round(value*100)+'%';volumeButton.title=`音量 ${Math.round(value*100)}%`;volumeButton.style.opacity=value===0?'.45':'.85';}
+ volumeButton.addEventListener('click',()=>{volumePanel.hidden=!volumePanel.hidden;volumeButton.setAttribute('aria-expanded',String(!volumePanel.hidden));});
+ volumeSlider.addEventListener('input',setVolume);
+ function start(){
+  // iOS ignores media-element volume; route it through a gain node on first tap.
+  if(iOS&&!context){try{context=new (window.AudioContext||window.webkitAudioContext)();gain=context.createGain();context.createMediaElementSource(audio).connect(gain);gain.connect(context.destination);setVolume();}catch(error){context=null;gain=null;}}
+  if(context&&context.state==='suspended')context.resume().catch(()=>{});
+audio.play().catch(()=>{status.textContent='暂时无法播放，请再点一次播放。';});}
  toggle.addEventListener('click',e=>{e.stopPropagation();if(audio.paused)start();else audio.pause();});
  player.querySelector('#music-prev').addEventListener('click',()=>{load(track-1);start();});
  player.querySelector('#music-next').addEventListener('click',()=>{load(track+1);start();});
