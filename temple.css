@@ -108,3 +108,6 @@ body{overflow:hidden}#world{height:100svh}#temple-view{position:fixed;inset:0;ba
 #intro.burning #fire{z-index:3}
 @media(max-width:650px){#opening-title{padding:24px}#opening-title .title-main{font-size:44px}#opening-title .title-sub{font-size:22px}#opening-title .title-chinese{font-size:16px;margin-top:22px}#intro.title-visible #ignite{top:calc(50% + 125px)}}
 @font-face{font-family:TitleRoman;src:url('assets/Cinzel-Bold.ttf') format('truetype');font-weight:800;font-display:swap}
+.cursor-flame-fallback{display:none;position:absolute;left:4px;bottom:10px;width:20px;height:35px;border-radius:70% 25% 55% 45%;background:radial-gradient(ellipse at 48% 80%,#ffe6a0 0 12%,#d49635 33%,#a5550d 62%,transparent 72%);filter:drop-shadow(0 0 4px #ce8e274d);transform-origin:50% 100%;animation:flame-flicker .65s ease-in-out infinite alternate}
+#gold-cursor.flame:not(.flame-loaded) .cursor-flame-fallback{display:block}#gold-cursor.flame:not(.flame-loaded) canvas{display:none}
+@keyframes flame-flicker{from{transform:skewX(-7deg) scale(.9,1)}to{transform:skewX(8deg) scale(1.06,.92)}}

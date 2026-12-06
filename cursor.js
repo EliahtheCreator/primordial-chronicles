@@ -11,7 +11,7 @@
  },{passive:true});
  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
  const cursor=document.createElement('div');cursor.id='gold-cursor';cursor.setAttribute('aria-hidden','true');cursor.setAttribute('popover','manual');
- cursor.innerHTML='<span class="cursor-ring"></span><span class="cursor-core"></span><canvas width="88" height="128"></canvas>';
+ cursor.innerHTML='<span class="cursor-ring"></span><span class="cursor-core"></span><span class="cursor-flame-fallback"></span><canvas width="88" height="128"></canvas>';
  document.body.append(cursor);cursor.showPopover();document.body.classList.add('custom-cursor');
  const core=cursor.querySelector('.cursor-core'),canvas=cursor.querySelector('canvas'),ctx=canvas.getContext('2d');
  const flame=document.createElement('video');flame.src='assets/cursor-flame.mov';flame.muted=true;flame.loop=true;flame.playsInline=true;flame.preload='auto';
@@ -20,7 +20,13 @@
  document.documentElement.addEventListener('pointerleave',()=>{visible=false;cursor.classList.remove('visible');});
  document.addEventListener('pointerdown',e=>{if(e.target.closest('button,a')){clearTimeout(pulse);cursor.classList.add('pressed');pulse=setTimeout(()=>cursor.classList.remove('pressed'),450);}});
  const intro=document.querySelector('#intro');
- function mode(){burning=intro.classList.contains('awaiting');cursor.classList.toggle('flame',burning);if(burning&&!document.hidden)flame.play().catch(()=>{});else flame.pause();}
+ let modeInitialized=false;
+ flame.addEventListener('loadeddata',()=>cursor.classList.add('flame-loaded'));
+ function mode(){const next=intro.classList.contains('awaiting');
+  if(modeInitialized&&next===burning&&!document.hidden)return;
+  modeInitialized=true;burning=next;cursor.classList.toggle('flame',burning);
+  if(burning&&!document.hidden){flame.play().then(()=>cursor.classList.add('flame-loaded')).catch(()=>cursor.classList.remove('flame-loaded'));}else flame.pause();
+ }
  new MutationObserver(mode).observe(intro,{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',mode);
  // Reinsert into the browser's top layer after a modal opens.
  new MutationObserver(()=>{cursor.hidePopover();cursor.showPopover();}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});

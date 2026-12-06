@@ -77,8 +77,8 @@ document.querySelector('#replay').addEventListener('click', () => {
 });
 function lightVeil(x, y) {
   if (!ready || burnStart !== null || complete) return;
-  captureOpeningLettering();
   window.startChapterMusic?.();
+  try{captureOpeningLettering();}catch(error){console.warn('Opening lettering unavailable',error);}
   burnStart = performance.now(); ready = false;
   ignite.tabIndex = -1; intro.classList.remove('awaiting');
   if (gl) gl.uniform2f(originLocation, x / innerWidth, 1 - y / innerHeight);
@@ -111,7 +111,7 @@ function initFire() {
 uniform vec2 resolution;uniform vec2 origin;uniform float time;uniform sampler2D lettering;
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float v=0.;float a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+7.1;a*=.5;}return v;}
+float fbm(vec2 p){float v=0.;float a=.5;for(int i=0;i<3;i++){v+=a*noise(p);p=p*2.03+7.1;a*=.5;}return v;}
 float front(vec2 p,float r){return length(p)-r+(fbm(p*6.)-.5)*.12+(noise(p*37.)-.5)*.014;}
 float secondary(vec2 p, vec2 center, float delay){
  if(time<delay)return 100.;
@@ -139,8 +139,8 @@ float cover=smoothstep(-.001,.002,d);
 float ember=exp(-abs(d)*650.);
 // Sample the combustion edge below each pixel: narrow tongues rise from it.
 float tongues=0.;
-for(int i=1;i<=9;i++){
- float h=float(i)*.004;
+for(int i=1;i<=5;i++){
+ float h=float(i)*.007;
  float drift=(noise(vec2(p.x*45.,p.y*18.-time*2.5))-.5)*h*.85;
  float source=burnField(p-vec2(drift,h),radius);
  float plume=noise(vec2(p.x*160.+drift*20.,p.y*60.-time*5.));
@@ -173,9 +173,9 @@ gl_FragColor=vec4(color,alpha*fade);
   gl.uniform1i(gl.getUniformLocation(program,'lettering'),0);
   resize();
 }
-function resize() { if (!gl) return; const ratio = Math.min(devicePixelRatio, 1.5); canvas.width = innerWidth*ratio; canvas.height = innerHeight*ratio; gl.viewport(0,0,canvas.width,canvas.height); gl.uniform2f(resolutionLocation,canvas.width,canvas.height); }
+function resize() { if (!gl) return; const ratio = Math.min(devicePixelRatio, 1.25,1600/innerWidth); canvas.width = innerWidth*ratio; canvas.height = innerHeight*ratio; gl.viewport(0,0,canvas.width,canvas.height); gl.uniform2f(resolutionLocation,canvas.width,canvas.height); }
 addEventListener('resize',resize);
-try { initFire(); } catch (error) { console.error(error); gl = null; }
+setTimeout(()=>{try { initFire(); } catch (error) { console.warn(error); gl=null; }},1200);
 function frame(now) {
   if (complete) return;
   const seconds = (now-start)/1000;
@@ -185,10 +185,10 @@ function frame(now) {
    const t=Math.max(0,Math.min(1,(seconds-15.2)/4.8));
    const ease=t*t*(3-2*t);
    openingTitle.style.opacity=String(ease);openingTitle.style.transform=`scale(${.88+.12*ease})`;
-   intro.classList.toggle('title-visible',seconds>=15.2);
+   if(seconds>=15.2&&!intro.classList.contains('title-visible'))intro.classList.add('title-visible');
   }
   if (seconds >= 21 && burnStart === null) {
-    ready = true; intro.classList.add('awaiting'); ignite.tabIndex = 0;
+    if(!ready){ready=true;intro.classList.add('awaiting');ignite.tabIndex=0;}
   }
   if (burnStart !== null) {
     const elapsed = (now-burnStart)/1000;
@@ -198,11 +198,10 @@ function frame(now) {
   }
   animationId = requestAnimationFrame(frame);
 }
-document.querySelector('#map-image').decode().catch(() => {}).finally(() => {
-  start = performance.now();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('map')) finish();
-  else animationId = requestAnimationFrame(frame);
-});
+// Opening text must never depend on a large, unrelated map asset.
+start=performance.now();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||new URLSearchParams(location.search).has('map'))finish();
+else animationId=requestAnimationFrame(frame);
 
 const mapPanel = document.querySelector('#map-panel');
 const templeView = document.querySelector('#temple-view');
