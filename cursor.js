@@ -11,7 +11,7 @@
  },{passive:true});
  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
  const cursor=document.createElement('div');cursor.id='gold-cursor';cursor.setAttribute('aria-hidden','true');cursor.setAttribute('popover','manual');
- cursor.innerHTML='<span class="cursor-ring"></span><span class="cursor-core"></span><span class="cursor-flame-fallback"></span><canvas width="88" height="128"></canvas>';
+ cursor.innerHTML='<span class="cursor-ring"></span><span class="cursor-core"></span><canvas width="88" height="128"></canvas>';
  document.body.append(cursor);cursor.showPopover();document.body.classList.add('custom-cursor');
  const core=cursor.querySelector('.cursor-core'),canvas=cursor.querySelector('canvas'),ctx=canvas.getContext('2d');
  const flame=document.createElement('video');flame.src='assets/cursor-flame.mov';flame.muted=true;flame.loop=true;flame.playsInline=true;flame.preload='auto';
