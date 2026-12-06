@@ -75,3 +75,13 @@ body{overflow:hidden}#world{height:100svh}#temple-view{position:fixed;inset:0;ba
 @media(prefers-reduced-motion:reduce){.touch-ripple i{animation-duration:.25s}}
 /* Keep the full atlas artwork, including both deities, unobscured. */
 .atlas::after{display:none}
+#music-player[popover]{position:fixed;inset:auto 4vw 20vh auto;display:flex;align-items:center;gap:10px;margin:0;padding:0;border:0;background:transparent;overflow:visible;color:#c9ad72;filter:drop-shadow(0 0 3px #c9a75d44);z-index:1001}
+#music-player button{display:grid;place-items:center;width:32px;height:36px;padding:5px;color:inherit;background:transparent;border:0;opacity:.85;transition:opacity .2s}
+#music-player button:hover{opacity:1}#music-player svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
+#music-progress{appearance:none;-webkit-appearance:none;width:138px;height:20px;margin:0;background:transparent;cursor:pointer;--progress:0%}
+#music-progress::-webkit-slider-runnable-track{height:1px;background:linear-gradient(to right,#d8bd81 var(--progress),#b4985d55 var(--progress))}
+#music-progress::-moz-range-track{height:1px;background:#b4985d55}#music-progress::-moz-range-progress{height:1px;background:#d8bd81}
+#music-progress::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:5px;height:5px;border-radius:50%;background:#d8bd81;margin-top:-2px;box-shadow:0 0 5px #d4b06877}
+#music-progress::-moz-range-thumb{width:5px;height:5px;border:0;border-radius:50%;background:#d8bd81}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:650px){#music-player[popover]{right:6vw;bottom:17vh;gap:5px}#music-progress{width:105px}#music-player button{width:30px}}
